@@ -1,0 +1,34 @@
+[
+  {
+    "dataset": "veteran",
+    "reference": "https://stat.ethz.ch/R-manual/R-devel/library/survival/html/veteran.html",
+    "rows": 137,
+    "positive_followup": 137,
+    "events": 128,
+    "sha256": "8fe1196ff71328ec12109cea0eabd54a63312c510e11262704e9c324adf8376f"
+  },
+  {
+    "dataset": "breast",
+    "reference": "https://rdrr.io/cran/coxphf/man/breast.html",
+    "rows": 100,
+    "positive_followup": 100,
+    "events": 26,
+    "sha256": "9fa805d93608fe4e80418517e51a2bd243419972d24296b34f657cedcb4f3e7a"
+  },
+  {
+    "dataset": "burn",
+    "reference": "https://rdrr.io/cran/iBST/man/burn.html",
+    "rows": 154,
+    "positive_followup": 154,
+    "events": 48,
+    "sha256": "fd22d02cd0b1452adb6ea3d05e179b92baec8ce43c46e176451561e773a859bd"
+  },
+  {
+    "dataset": "Unemployment",
+    "reference": "https://rdrr.io/cran/Ecdat/man/Unemployment.html",
+    "rows": 452,
+    "positive_followup": 450,
+    "events": 256,
+    "sha256": "ad05c89a2e6725b87b0321243dac85adb75bdd7e548c2e54c1cf34537199c0e7"
+  }
+]

@@ -1,0 +1,8 @@
+numpy==2.4.6
+pandas==2.3.3
+scipy==1.17.1
+scikit-learn==1.9.1
+scikit-survival==0.28.0
+SurvSet==0.2.11
+SurvivalEVAL==0.9.0
+pycox==0.3.0

@@ -1,0 +1,39 @@
+# Follow-up Support — prospective study draft
+
+FROZEN BEFORE MODEL FITTING. No scored outcomes have been collected. This protocol supersedes the unexecuted draft; the draft is retained.
+
+Research question: how much do selection criteria and follow-up support rules change which RSF is selected and what population its reported error describes?
+
+## Scope
+
+Use the paper's full 48-combination RSF grid, five outer event-stratified folds, 80/20 inner train/validation, seed42 and model seed42+fold. Prospectively include SurvSet veteran, breast, burn and Unemployment, using the installed SurvSet0.2.11 data with recorded references and SHA256 hashes; remove nonpositive follow-up before preprocessing. These span small public cohorts with different censoring; this is not representative of all49 source datasets. No selection based on model outcomes. If a dataset is unavailable or splitting fails, preserve failure and report its exclusion before any comparison; do not replace it after seeing scores.
+
+Primary experiment isolates the evaluation population while holding fitted models fixed. Selection endpoints: adjusted Antolini C-index and IPCW integrated Brier score. Preserve all48 validation candidates and both selected fits. Kaplan–Meier and fixed .5 are baseline predictions. Any dependency substitutions relative to the source must be explicitly documented before freeze.
+
+Source-matching arm uses source precomputed preprocessing and inner-training containment masks, with the exact shared interpolation/grid construction. Public implementation must be independently written from documented mathematical behavior, no redistributed unlicensed upstream code. Label it a formula/behavior reconstruction unless native upstream execution is actually performed.
+
+Support-preserving audit retains every test individual and evaluates only a horizon supported by training censoring survival. An individual's observation beyond horizon remains informative for event-free status at that horizon; do not discard the entire row merely for long follow-up. IPCW must use the training censoring distribution and distinguish event-at-time from survival-through-time conventions. Horizon must be chosen using training only and fixed before test scoring. Final rule: from all unique retained train+validation times between its 10th and90th percentiles inclusive, take the first eligible time as lower bound and last as upper bound, requiring reverse-KM G(t-)>=.10. Use101 equally spaced points across these bounds. Reverse-KM removes original events before tied censorings, as SurvivalEVAL0.9.0; score observed events at T<=t with 1/G(T-), and event-free T>t plus censored T==t with1/G(t-). Earlier censorings contribute0, denominator is all scored individuals. If fewer than two eligible times, fail that fold explicitly. Never silently extrapolate censoring weights.
+
+## Endpoints and fair comparisons
+
+Primary endpoint: paired IBS difference from including versus excluding long-follow-up test individuals on the SAME fixed horizon, SAME predictions and SAME fitted censoring estimator. This tests the evaluated population, not predictive improvement. Report both populations, event/censoring mix, exclusions and horizon. Selection-criterion comparison is a separate secondary question, not conflated with population effects. No clinical or better-model claim from changing evaluation rows.
+
+Source original-grid scores are descriptive reconstruction targets, using the released grid behavior and current installed dependency versions, not numerical reproduction targets of the old environment; do not subtract scores on different horizons and call that improvement. Publish shared-horizon comparisons separately. Report failures/undefined support explicitly rather than treating them as zero error. Keep zero-exclusion folds, where the population contrast is necessarily tied.
+
+Fold results are correlated; do not bootstrap individuals as though independently refit trials or claim20 independent datasets. Report all20 fold pairs and four dataset aggregates. Any uncertainty should be conditional and use dataset clusters, with only4clusters prominently marked too few for strong population inference. Prefer descriptive intervals and exact paired tables over a significance claim.
+
+## Independent validation and application
+
+Independent checker must reconstruct splits/masks, manually compute KM/IPCW Brier contributions from saved predictions without importing collector logic, check48-way argmin/argmax and tie rules, and verify aggregate projection. Save all predictions required for it, prospective protocol+inputs+code hash, initial errors, first complete outputs and a fresh repeat. Public release excludes personal raw identifiers and upstream source/PDF; acquisition instructions preserve attribution and licenses.
+
+Build an evaluation review desk: choose cohort/fold/selection rule, show actual survival curves, training support, retained/excluded observations, score contributions, fixed-horizon counterfactual and download memo. Lead with observed result and limitations; do not imply a gain before execution. Native component, keyboard, responsive, fault, persistence/export and editor checks precede deployment. Verify exact committed/local/Pages artifact/hosted bodies. Update campaign and workbook only with dated evidence. No outreach.
+
+## Fixed implementation and reporting choices
+
+Use independently written Python with direct sksurv.RandomSurvivalForest, random_state42+fold, n_jobs1, other defaults recorded. No survhive wrapper equivalence claim. Full grid order n_estimators[50,100,300],max_depth[None,3,6,10],min_samples_split[.01,.1],min_samples_leaf[.05,.2]; first strictly better candidate wins, ties keep earlier. Fit each candidate once, calculate both validation metrics on its source-shaped grid, select separately, refit each selected configuration on the SAME retained train+validation. No MAE-selection arm; do not claim all three objectives reproduced. Save modern IBS/Ctd source-shaped descriptive scores, fixed-horizon contributions and two ordinary controls KM/.5. If both selection criteria choose identical configuration, a shared refit is allowed and documented.
+
+Preprocessing: positive times, categorical top10 collapse Other if needed, one-hot drop first, zscore numeric, remove NaN rows, NZV numeric sampleSD<1e-5 and binary variance threshold max(.0025,5/N), Spearman abs>.98 upper-triangle drop. Fit on entire cohort to reconstruct this source choice, explicitly disclose; no claimed leakage correction or prospective validation. Store preprocessing feature names and removed rows. No raw participant IDs or source rows in public website; retain raw data privately, public per-individual projections use local ordinal aliases and only required observed outcomes/saved contributions. Confirm source-specific redistribution terms before publishing any derived rows; aggregated results-only remains acceptable while raw acquisitions remain private.
+
+Primary scalar: for each dataset average five fold differences(complete minus contained fixed-horizon IBS), first average the two selection-rule values per fold, then equal-weight average four dataset values. Report all40 selection/fold results,20 paired fold means and4dataset means. Do not use a population significance claim with four datasets. Also report number of retained/dropped individuals and the score of dropped group. No improvement direction is hypothesized. Secondary rule-comparison uses complete population shared horizon and paired fitted predictions. All secondary/control results appear even if unhelpful.
+
+No arbitrary time budget truncation of grid: finish all48 configurations or record the fold incomplete. One CPU worker, no GPU/MPS inference. No production/clinical advice. No post-result dataset/grid/horizon change without a separate prospective amendment clearly distinguished from primary.

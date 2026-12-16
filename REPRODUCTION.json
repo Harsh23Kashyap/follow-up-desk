@@ -1,0 +1,28 @@
+{
+  "all20_fold_bodies_equal": true,
+  "folds": {
+    "Unemployment-1.json": true,
+    "Unemployment-2.json": true,
+    "Unemployment-3.json": true,
+    "Unemployment-4.json": true,
+    "Unemployment-5.json": true,
+    "breast-1.json": true,
+    "breast-2.json": true,
+    "breast-3.json": true,
+    "breast-4.json": true,
+    "breast-5.json": true,
+    "burn-1.json": true,
+    "burn-2.json": true,
+    "burn-3.json": true,
+    "burn-4.json": true,
+    "burn-5.json": true,
+    "veteran-1.json": true,
+    "veteran-2.json": true,
+    "veteran-3.json": true,
+    "veteran-4.json": true,
+    "veteran-5.json": true
+  },
+  "scientific_seals_unchanged": 29,
+  "independent_repeat_check": true,
+  "timing_metadata_not_compared": true
+}
